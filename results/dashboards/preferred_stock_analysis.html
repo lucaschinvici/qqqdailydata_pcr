@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新光金乙特投資分析報告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #fafafa;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff6b6b;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .comparison-table th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .comparison-table tr:hover {
+            background-color: #e3f2fd;
+        }
+
+        .profit-positive {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .profit-negative {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .flowchart {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .key-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .key-point {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #28a745;
+        }
+
+        .key-point h3 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .risk-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .risk-section h2 {
+            color: #d63384;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .timeline-date {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            margin-left: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+
+        .calculation-box {
+            background-color: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .calculation-box h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .key-points {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>新光金乙特投資分析報告</h1>
+            <p>特別股投資機會與風險評估</p>
+        </div>
+
+        <!-- 套利定義 -->
+        <div class="section">
+            <h2>💰 套利定義</h2>
+            <div class="highlight-box">
+                <h3>什麼是套利？</h3>
+                <p><strong>套利</strong>是指利用市場價格差異，同時進行買賣操作以獲取無風險利潤的交易策略。</p>
+                
+                <div class="key-points">
+                    <div class="key-point">
+                        <h3>✅ 套利需滿足的兩個條件</h3>
+                        <ul>
+                            <li><strong>不需要使用自有資金：</strong> 通過借貸或槓桿操作，無需投入大量自有資金</li>
+                            <li><strong>無需承擔風險即可獲利：</strong> 利用價格差異，同時買入低估資產、賣出高估資產，鎖定利潤</li>
+                        </ul>
+                    </div>
+                </div>
+                
+
+            </div>
+        </div>
+
+        <!-- 投資決策流程 -->
+        <div class="chart-container">
+            <h2>🔄 投資決策流程</h2>
+            <div class="flowchart">
+                <div class="mermaid">
+                    graph TD
+                        A[新光金乙特目前股價37.6元] --> B{股價是否低估?}
+                        B -->|是| C[計算合理價值]
+                        B -->|否| D[觀望或賣出]
+                        C --> E[方法一: 未來殖利率法]
+                        C --> F[方法二: 固定利率比較法]
+                        E --> G[合理價47元]
+                        F --> H[合理價43.65元]
+                        G --> I[低估25%]
+                        H --> J[低估16%]
+                        I --> K[買進建議]
+                        J --> K
+                </div>
+            </div>
+        </div>
+
+        <!-- 特別股基本概念 -->
+        <div class="section">
+            <h2>📚 特別股基本概念</h2>
+            <div class="highlight-box">
+                <h3>什麼是特別股？</h3>
+                <p><strong>特別股</strong>是一種特殊的股票，公司只要賺錢就必須發放固定股利給投資人。與普通股不同，特別股有優先配息權，且股利金額是固定的。</p>
+                <p><strong>股利計算方式：</strong> 面額 × (七年期IRS + 固定利率)</p>
+            </div>
+            
+            <div class="key-points">
+                <div class="key-point">
+                    <h3>🎯 投資重點</h3>
+                    <p>特別股的核心是「固定收益」，只要公司不虧錢，投資人就能獲得約定的股利，不受公司盈餘波動影響</p>
+                </div>
+                <div class="key-point">
+                    <h3>⏰ 利率重設機制</h3>
+                    <p>每七年會重新設定利率，以當時市場的七年期IRS為基準，確保股利能跟上市場利率變化</p>
+                </div>
+                <div class="key-point">
+                    <h3>💰 股利計算</h3>
+                    <p>股利 = 面額 × (七年期IRS + 固定利率)<br>
+                    <small>例如：45元 × (0.68% + 3.32%) = 45元 × 4% = 1.8元</small></p>
+                </div>
+            </div>
+
+            <!-- 七年期IRS時間軸解釋 -->
+            <div class="calculation-box">
+                <h3>📅 七年期IRS時間軸解釋</h3>
+                <p><strong>什麼是七年期IRS？</strong></p>
+                <p>七年期IRS（利率交換）是「現在簽約時，約定未來7年的利率」。簡單來說，就是「現在借錢給銀行，7年後還錢」的約定利率。</p>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2022年</div>
+                        <div class="timeline-content">
+                            <strong>發行時點（簽約時）</strong><br>
+                            七年期IRS = 0.68%<br>
+                            <small>意思是：現在約定未來7年的利率是0.68%</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2022-2029</div>
+                        <div class="timeline-content">
+                            <strong>未來7年期間</strong><br>
+                            固定使用0.68%利率<br>
+                            <small>這7年內，不管市場利率怎麼變，都用0.68%</small>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2029年</div>
+                        <div class="timeline-content">
+                            <strong>7年到期</strong><br>
+                            重新簽約，看當時的七年期IRS<br>
+                            <small>如果當時七年期IRS是1.7%，就用1.7%</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>💡 七年期IRS的關鍵概念</h4>
+                    <ul>
+                        <li><strong>簽約時點：</strong> 發行特別股時，就約定好未來7年的利率</li>
+                        <li><strong>固定期間：</strong> 這7年內，不管市場利率怎麼變，都用簽約時的利率</li>
+                        <li><strong>重設機制：</strong> 7年到期後，重新看當時的七年期IRS，再約定下一個7年</li>
+                        <li><strong>市場化：</strong> 避免公司人為操縱，反映真實市場利率</li>
+                    </ul>
+                </div>
+
+                <div class="calculation-box">
+                    <h4>📊 實際例子說明</h4>
+                    <p><strong>新光金乙特的情況：</strong></p>
+                    <ul>
+                        <li><strong>2022年發行時：</strong> 七年期IRS = 0.68%（約定未來7年用0.68%）</li>
+                        <li><strong>2022-2029年：</strong> 固定使用0.68% + 3.32% = 4%利率</li>
+                        <li><strong>2029年重設時：</strong> 看當時七年期IRS（假設1.7%）</li>
+                        <li><strong>2029-2036年：</strong> 使用1.7% + 3.32% = 5.02%利率</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 特別股定價與估值 -->
+            <div class="calculation-box">
+                <h3>📊 特別股定價與估值方法</h3>
+                
+                <h4>💰 特別股定價公式</h4>
+                <div class="formula">
+                    <strong>特別股價值 = 股利 ÷ 要求報酬率</strong><br>
+                    P = D ÷ r<br>
+                    其中：<br>
+                    P = 特別股價格<br>
+                    D = 年股利<br>
+                    r = 投資人要求的報酬率（殖利率）
+                </div>
+
+                <h4>🎯 估值計算方法</h4>
+                <div class="key-points">
+                    <div class="key-point">
+                        <h3>方法一：殖利率法</h3>
+                        <p>合理價格 = 年股利 ÷ 合理殖利率</p>
+                        <div class="formula">
+                            例如：1.8元 ÷ 4.8% = 37.5元
+                        </div>
+                    </div>
+                    <div class="key-point">
+                        <h3>方法二：面額折價法</h3>
+                        <p>根據固定利率水準，推估相對於面額的折價幅度</p>
+                        <div class="formula">
+                            例如：固定利率3.32% → 折價3% → 45元 × 97% = 43.65元
+                        </div>
+                    </div>
+                </div>
+
+                <h4>📈 DCF模型基本概念</h4>
+                <div class="highlight-box">
+                    <h3>什麼是DCF模型？</h3>
+                    <p><strong>DCF（Discounted Cash Flow）</strong>是將未來現金流量折現到現在，計算資產內在價值的方法。</p>
+                    
+                    <div class="formula">
+                        <strong>DCF公式：</strong><br>
+                        V = D₁/(1+r)¹ + D₂/(1+r)² + D₃/(1+r)³ + ... + Dₙ/(1+r)ⁿ<br>
+                        其中：<br>
+                        V = 內在價值<br>
+                        Dₙ = 第n年的現金流量<br>
+                        r = 折現率<br>
+                        n = 年數
+                    </div>
+
+                    <div class="key-points">
+                        <div class="key-point">
+                            <h3>🎯 特別股DCF應用</h3>
+                            <ul>
+                                <li><strong>現金流量：</strong> 每年的固定股利</li>
+                                <li><strong>折現率：</strong> 投資人要求的報酬率</li>
+                                <li><strong>特殊考量：</strong> 利率重設時點的股利變化</li>
+                            </ul>
+                        </div>
+                        <div class="key-point">
+                            <h3>💡 本案例DCF分析</h3>
+                            <ul>
+                                <li><strong>2024-2027年：</strong> 每年股利1.8元</li>
+                                <li><strong>2027年重設後：</strong> 股利提升至2.259元</li>
+                                <li><strong>折現率：</strong> 4.8%（市場合理殖利率）</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 特別股比較表 -->
+        <div class="section">
+            <h2>📊 特別股比較分析</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>台新金 2887E 戊特一</th>
+                        <th>台新金 2887F 戊特二</th>
+                        <th>新光金 2888B 乙特</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>利率組成</strong></td>
+                        <td>1.34% + 3.53% = 4.8725%</td>
+                        <td>1.34% + 2.7% = 4.04%</td>
+                        <td>0.68% + 3.32% = 4%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>面額</strong></td>
+                        <td>50元</td>
+                        <td>50元</td>
+                        <td>45元</td>
+                    </tr>
+                    <tr>
+                        <td><strong>年股利</strong></td>
+                        <td>2.43625元</td>
+                        <td>2.02元</td>
+                        <td>1.8元</td>
+                    </tr>
+                    <tr>
+                        <td><strong>目前市價</strong></td>
+                        <td>50.2元</td>
+                        <td>45.5元</td>
+                        <td>37.6元</td>
+                    </tr>
+                    <tr>
+                        <td><strong>目前殖利率</strong></td>
+                        <td class="profit-positive">4.8%</td>
+                        <td class="profit-positive">4.44%</td>
+                        <td class="profit-positive">4.78%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>重設後殖利率</strong></td>
+                        <td>-</td>
+                        <td class="profit-positive">4.84%</td>
+                        <td class="profit-positive">5.02%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>利率重設日</strong></td>
+                        <td>2030/12/28</td>
+                        <td>2025/11/30</td>
+                        <td>2027/9/1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 投資機會分析 -->
+        <div class="section">
+            <h2>💡 投資機會分析</h2>
+            
+            <div class="highlight-box">
+                <h3>🎯 核心交易邏輯</h3>
+                <p><strong>合併效應下的殖利率趨同機會：</strong></p>
+                <ul>
+                    <li><strong>合併背景：</strong> 台新金併購新光金，兩家公司將成為同一集團</li>
+                    <li><strong>理論基礎：</strong> 同一集團的特別股殖利率應該趨於一致</li>
+                    <li><strong>市場機會：</strong> 由於重設利率日期不同，目前殖利率仍有差異</li>
+                    <li><strong>交易策略：</strong> 買入低估的特別股，等待殖利率趨同</li>
+                </ul>
+            </div>
+            
+            <div class="calculation-box">
+                <h3>🎯 新光金乙特投資價值評估</h3>
+                
+                <h4>方法一：未來殖利率推估</h4>
+                <div class="formula">
+                    目前七年期IRS: 1.7%<br>
+                    未來重設利率: 1.7% + 3.32% = 5.02%<br>
+                    未來股利: 45元 × 5.02% = 2.259元<br>
+                    合理殖利率: 4.8%<br>
+                    合理股價: 2.259元 ÷ 4.8% = 47元<br>
+                    目前股價37.6元，價差9.4元
+                </div>
+                
+                <h4>方法二：固定利率比較</h4>
+                <div class="formula">
+                    戊特一固定利率: 3.53% → 股價接近面額<br>
+                    戊特二固定利率: 2.7% → 股價折價9%<br>
+                    乙特固定利率: 3.32% → 應折價3%<br>
+                    合理股價: 45元 × 97% = 43.65元
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>📈 投資報酬率預估</h3>
+                <p><strong>目前股價低估幅度：</strong></p>
+                <ul>
+                    <li>方法一：47元 - 37.6元 = 9.4元 (25%低估)</li>
+                    <li>方法二：43.65元 - 37.6元 = 6.05元 (16%低估)</li>
+                </ul>
+                <p><strong>兩年後理論報酬率計算：</strong></p>
+                <ul>
+                    <li>價差收益：9.4元</li>
+                    <li>2026-2027年股利：3.6元 (1.8元 × 2年)</li>
+                    <li>總收益：(9.4 + 3.6) ÷ 37.6 = 34.2%</li>
+                </ul>
+            </div>
+        </div>
+
+
+
+        <!-- 風險評估 -->
+        <div class="risk-section">
+            <h2>⚠️ 風險評估</h2>
+            
+            <div class="key-points">
+                <div class="key-point">
+                    <h3>📉 新光金虧損風險</h3>
+                    <p>今年1-5月虧損302億，但主要是匯損和合併費用，合併後不影響新公司財報</p>
+                </div>
+                <div class="key-point">
+                    <h3>🏦 商譽風險</h3>
+                    <p>台新金以12.3元收購淨值10元的新光金，2.3元商譽可能需提列損失</p>
+                </div>
+                <div class="key-point">
+                    <h3>💰 特別股優勢</h3>
+                    <p>特別股不受EPS影響，只要公司有獲利就必須發放約定股利</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 合併效益分析</h3>
+                <ul>
+                    <li>新光金CSM價值1000多億，每年可提列80億獲利</li>
+                    <li>台新金原有年獲利100多億</li>
+                    <li>合併後年獲利至少200多億</li>
+                    <li>成為台灣第四大金控，綜效顯著</li>
+                </ul>
+            </div>
+
+            <!-- IFRS 17 風險分析 -->
+            <div class="chart-container">
+                <h3>⚠️ IFRS 17 可能導致「後減損」的三大情境</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>觸發情境</th>
+                            <th>影響路徑</th>
+                            <th>例子</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>情境 (A): 假設更新 / CSM 快速遞減</strong></td>
+                            <td>服務期中若死亡率、解約率、費用率惡化 → CSM 向下調整或歸零 → VIU 減少</td>
+                            <td>若原本用 6% 解約率估值，實際跳到 10%，大量折損未來利潤</td>
+                        </tr>
+                        <tr>
+                            <td><strong>情境 (B): 折現率上升 / 風險調整擴張</strong></td>
+                            <td>IFRS 17 採「當期現行利率」重估；折現率 +100 bps → Fulfilment CF 現值下降，但 Goodwill 不隨即調降 → 帳面 > VIU</td>
+                            <td>2027-2028 全球重啟升息，長端利率飆升，減少保單淨現值</td>
+                        </tr>
+                        <tr>
+                            <td><strong>情境 (C): 協同效益落空 / 政策監管衝擊</strong></td>
+                            <td>併購前對「交叉銷售」「成本節省」假設過於樂觀；或資本要求提高 (RBC/ICS) 迫使增資 → 現金流被稀釋</td>
+                            <td>合併後 IT 整合延期、行銷成本反升，監管要求增加保證準備金</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+
+            </div>
+
+            <!-- 交易量分析 -->
+            <div class="chart-container">
+                <h3>📊 新光金乙特交易量分析</h3>
+                <div class="highlight-box">
+                    <h4>📈 最新交易量數據 (2025/07/09)</h4>
+                    <ul>
+                        <li><strong>成交量：</strong> 120張</li>
+                        <li><strong>成交量移動平均線：</strong></li>
+                        <ul>
+                            <li>MV5 (5日均量): 454.2張 ▼ (向下趨勢)</li>
+                            <li>MV20 (20日均量): 349.4張 ▼ (向下趨勢)</li>
+                        </ul>
+                    </ul>
+                </div>
+                
+
+            </div>
+        </div>
+
+        <!-- 投資建議 -->
+        <div class="section">
+            <h2>💼 投資建議</h2>
+            
+            <div class="key-points">
+                <div class="key-point">
+                    <h3>✅ 買進理由</h3>
+                    <ul>
+                        <li><strong>合併效應：</strong> 台新金併購後，特別股殖利率將趨同</li>
+                        <li><strong>殖利率差異：</strong> 目前4.78% vs 台新金4.8%，有收斂空間</li>
+                        <li><strong>重設時機：</strong> 2027年重設後殖利率將提升至5.02%</li>
+                        <li><strong>安全邊際：</strong> 7/24重新掛牌價45元，有保障</li>
+                    </ul>
+                </div>
+                <div class="key-point">
+                    <h3>🎯 目標價位</h3>
+                    <ul>
+                        <li>短期目標：43.65元 (固定利率法)</li>
+                        <li>中期目標：47元 (未來殖利率法)</li>
+                        <li>兩年報酬率：34.2%</li>
+                    </ul>
+                </div>
+                <div class="key-point">
+                    <h3>⚠️ 注意事項</h3>
+                    <ul>
+                        <li>7/8除息後成本35.8元</li>
+                        <li>7/24重新掛牌價45元</li>
+                        <li>商譽提列風險需關注</li>
+                        <li>公司有權以面額45元買回</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+    <script>
+        // 初始化 Mermaid
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,25 @@
+# Core data analysis
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Statistical analysis
+statsmodels>=0.14.0
+scikit-learn>=1.3.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Data processing
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# Optional: Performance optimization
+# numba>=0.57.0
+# bottleneck>=1.3.7
+
+# Optional: Additional analysis tools
+# yfinance>=0.2.18  # For fetching financial data
+# ta>=0.10.2  # Technical analysis library
